@@ -11,10 +11,31 @@ export default function Navigation() {
     const element = document.getElementById(sectionId);
     if (element) {
       const offsetTop = element.offsetTop - 80;
-      window.scrollTo({
-        top: offsetTop,
-        behavior: 'smooth'
-      });
+      
+      // 더 부드러운 스크롤을 위한 커스텀 애니메이션
+      const startPosition = window.pageYOffset;
+      const distance = offsetTop - startPosition;
+      const duration = Math.abs(distance) > 1000 ? 1200 : 800; // 거리에 따라 지속시간 조정
+      let start: number | null = null;
+
+      const smoothScroll = (currentTime: number) => {
+        if (start === null) start = currentTime;
+        const timeElapsed = currentTime - start;
+        const progress = Math.min(timeElapsed / duration, 1);
+        
+        // easeInOutCubic 이징 함수로 더 자연스러운 애니메이션
+        const ease = progress < 0.5 
+          ? 4 * progress * progress * progress 
+          : (progress - 1) * (2 * progress - 2) * (2 * progress - 2) + 1;
+        
+        window.scrollTo(0, startPosition + distance * ease);
+        
+        if (timeElapsed < duration) {
+          requestAnimationFrame(smoothScroll);
+        }
+      };
+      
+      requestAnimationFrame(smoothScroll);
     }
     setIsMenuOpen(false);
   };

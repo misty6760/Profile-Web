@@ -101,7 +101,7 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto; /* 커스텀 스크롤 애니메이션을 사용하므로 auto로 설정 */
   }
 }
 
