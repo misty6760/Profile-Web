@@ -3,7 +3,7 @@ import { GraduationCap, Briefcase, Heart } from "lucide-react";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 bg-background">
+    <section id="about" className="py-20 bg-gray-900 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4 text-foreground fade-in" data-testid="text-about-title">소개</h2>

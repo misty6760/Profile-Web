@@ -30,7 +30,7 @@ export default function PortfolioSection() {
     : projects.filter(project => project.category === selectedCategory);
 
   return (
-    <section id="portfolio" className="py-20 bg-background dark:bg-gray-900">
+    <section id="portfolio" className="py-20 bg-gray-900 dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="inline-flex items-center px-4 py-2 bg-primary/10 dark:bg-cyan-500/10 rounded-full mb-4">
@@ -65,133 +65,135 @@ export default function PortfolioSection() {
           ))}
         </div>
         
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <Card 
-              key={index} 
-              className="group relative bg-card dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer fade-in"
-              onMouseEnter={() => setHoveredProject(index)}
-              onMouseLeave={() => setHoveredProject(null)}
-            >
-              {/* Project Image with Overlay */}
-              <div className="relative overflow-hidden">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
-                  data-testid={`img-project-${index}`}
-                />
-                
-                {/* Gradient Overlay */}
-                <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-90 transition-opacity duration-300 flex items-center justify-center`}>
-                  <div className="flex space-x-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    <Button
-                      size="sm"
-                      className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
-                      data-testid={`button-demo-${index}`}
+        {/* Projects Grid - Center single project */}
+        <div className="flex justify-center">
+          <div className="max-w-md">
+            {filteredProjects.map((project, index) => (
+              <Card 
+                key={index} 
+                className="group relative bg-card dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer fade-in"
+                onMouseEnter={() => setHoveredProject(index)}
+                onMouseLeave={() => setHoveredProject(null)}
+              >
+                {/* Project Image with Overlay */}
+                <div className="relative overflow-hidden">
+                  <img 
+                    src={project.image} 
+                    alt={project.title} 
+                    className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+                    data-testid={`img-project-${index}`}
+                  />
+                  
+                  {/* Gradient Overlay */}
+                  <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-90 transition-opacity duration-300 flex items-center justify-center`}>
+                    <div className="flex space-x-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+                      <Button
+                        size="sm"
+                        className="bg-white text-gray-900 hover:bg-gray-100 shadow-lg"
+                        data-testid={`button-demo-${index}`}
+                      >
+                        <Eye className="w-4 h-4 mr-2" />
+                        미리보기
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="bg-white/10 border-white text-white hover:bg-white hover:text-gray-900 shadow-lg"
+                        data-testid={`button-github-${index}`}
+                      >
+                        <Github className="w-4 h-4 mr-2" />
+                        코드
+                      </Button>
+                    </div>
+                  </div>
+
+                  {/* Status Badge */}
+                  <div className="absolute top-4 right-4">
+                    <Badge 
+                      variant="secondary" 
+                      className={`${
+                        project.status === '완료' ? 'bg-green-500/90' : 
+                        project.status === '진행중' ? 'bg-blue-500/90' : 'bg-orange-500/90'
+                      } text-white border-0 backdrop-blur-sm`}
                     >
-                      <Eye className="w-4 h-4 mr-2" />
-                      미리보기
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="bg-white/10 border-white text-white hover:bg-white hover:text-gray-900 shadow-lg"
-                      data-testid={`button-github-${index}`}
-                    >
-                      <Github className="w-4 h-4 mr-2" />
-                      코드
-                    </Button>
+                      {project.status}
+                    </Badge>
+                  </div>
+
+                  {/* Category Badge */}
+                  <div className="absolute top-4 left-4">
+                    <Badge variant="outline" className="bg-white/90 text-gray-900 border-0 backdrop-blur-sm">
+                      {project.category}
+                    </Badge>
                   </div>
                 </div>
 
-                {/* Status Badge */}
-                <div className="absolute top-4 right-4">
-                  <Badge 
-                    variant="secondary" 
-                    className={`${
-                      project.status === '완료' ? 'bg-green-500/90' : 
-                      project.status === '진행중' ? 'bg-blue-500/90' : 'bg-orange-500/90'
-                    } text-white border-0 backdrop-blur-sm`}
-                  >
-                    {project.status}
-                  </Badge>
-                </div>
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="text-xl font-bold text-foreground dark:text-white group-hover:text-primary dark:group-hover:text-cyan-400 transition-colors" data-testid={`text-project-title-${index}`}>
+                      {project.title}
+                    </h3>
+                    <Zap className="w-5 h-5 text-primary dark:text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
+                  
+                  <p className="text-muted-foreground dark:text-gray-300 mb-4 leading-relaxed" data-testid={`text-project-description-${index}`}>
+                    {project.description}
+                  </p>
 
-                {/* Category Badge */}
-                <div className="absolute top-4 left-4">
-                  <Badge variant="outline" className="bg-white/90 text-gray-900 border-0 backdrop-blur-sm">
-                    {project.category}
-                  </Badge>
-                </div>
-              </div>
+                  {/* Key Highlights */}
+                  <div className="mb-4">
+                    <div className="flex flex-wrap gap-1">
+                      {project.highlights.map((highlight, highlightIndex) => (
+                        <span
+                          key={highlightIndex}
+                          className="text-xs px-2 py-1 bg-primary/5 dark:bg-cyan-500/10 text-primary dark:text-cyan-400 rounded-md"
+                        >
+                          {highlight}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-              <CardContent className="p-6">
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="text-xl font-bold text-foreground dark:text-white group-hover:text-primary dark:group-hover:text-cyan-400 transition-colors" data-testid={`text-project-title-${index}`}>
-                    {project.title}
-                  </h3>
-                  <Zap className="w-5 h-5 text-primary dark:text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </div>
-                
-                <p className="text-muted-foreground dark:text-gray-300 mb-4 leading-relaxed" data-testid={`text-project-description-${index}`}>
-                  {project.description}
-                </p>
-
-                {/* Key Highlights */}
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-1">
-                    {project.highlights.map((highlight, highlightIndex) => (
-                      <span
-                        key={highlightIndex}
-                        className="text-xs px-2 py-1 bg-primary/5 dark:bg-cyan-500/10 text-primary dark:text-cyan-400 rounded-md"
+                  {/* Technologies */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.technologies.map((tech, techIndex) => (
+                      <Badge 
+                        key={techIndex}
+                        variant="secondary"
+                        className="px-3 py-1 bg-primary/10 dark:bg-cyan-500/10 text-primary dark:text-cyan-400 rounded-full text-sm font-medium border-0 hover:bg-primary/20 dark:hover:bg-cyan-500/20 transition-colors"
+                        data-testid={`badge-tech-${index}-${techIndex}`}
                       >
-                        {highlight}
-                      </span>
+                        {tech}
+                      </Badge>
                     ))}
                   </div>
-                </div>
 
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <Badge 
-                      key={techIndex}
-                      variant="secondary"
-                      className="px-3 py-1 bg-primary/10 dark:bg-cyan-500/10 text-primary dark:text-cyan-400 rounded-full text-sm font-medium border-0 hover:bg-primary/20 dark:hover:bg-cyan-500/20 transition-colors"
-                      data-testid={`badge-tech-${index}-${techIndex}`}
+                  {/* Action Links */}
+                  <div className="flex space-x-4">
+                    <a 
+                      href={project.demoLink} 
+                      className="flex items-center space-x-2 text-primary dark:text-cyan-400 hover:text-primary/80 dark:hover:text-cyan-300 transition-colors group/link"
+                      data-testid={`link-demo-${index}`}
                     >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
+                      <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                      <span className="font-medium">라이브 데모</span>
+                    </a>
+                    <a 
+                      href={project.githubLink} 
+                      className="flex items-center space-x-2 text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white transition-colors group/link"
+                      data-testid={`link-github-${index}`}
+                    >
+                      <Github className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
+                      <span className="font-medium">GitHub</span>
+                    </a>
+                  </div>
+                </CardContent>
 
-                {/* Action Links */}
-                <div className="flex space-x-4">
-                  <a 
-                    href={project.demoLink} 
-                    className="flex items-center space-x-2 text-primary dark:text-cyan-400 hover:text-primary/80 dark:hover:text-cyan-300 transition-colors group/link"
-                    data-testid={`link-demo-${index}`}
-                  >
-                    <ExternalLink className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
-                    <span className="font-medium">라이브 데모</span>
-                  </a>
-                  <a 
-                    href={project.githubLink} 
-                    className="flex items-center space-x-2 text-muted-foreground dark:text-gray-400 hover:text-foreground dark:hover:text-white transition-colors group/link"
-                    data-testid={`link-github-${index}`}
-                  >
-                    <Github className="w-4 h-4 group-hover/link:rotate-12 transition-transform" />
-                    <span className="font-medium">GitHub</span>
-                  </a>
-                </div>
-              </CardContent>
-
-              {/* Hover Glow Effect */}
-              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none`}></div>
-            </Card>
-          ))}
+                {/* Hover Glow Effect */}
+                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300 pointer-events-none`}></div>
+              </Card>
+            ))}
+          </div>
         </div>
         
         {/* Call to Action */}

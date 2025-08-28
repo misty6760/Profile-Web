@@ -16,7 +16,7 @@ export default function SkillsSection() {
   ];
 
   return (
-    <section id="skills" className="py-20 bg-muted">
+    <section id="skills" className="py-20 bg-gray-900 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold mb-4 text-foreground fade-in" data-testid="text-skills-title">능력</h2>

@@ -121,13 +121,15 @@ export default function ContactSection() {
         </div>
         
         <div className="text-center mt-16">
-          <Button 
-            className="group bg-gradient-to-r from-gray-600 to-gray-800 dark:from-gray-700 dark:to-gray-900 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
-            data-testid="button-contact-email"
-          >
-            <Mail className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
-            <span>이메일 보내기</span>
-          </Button>
+          <a href="mailto:kinghojoon12@gmail.com">
+            <Button 
+              className="group bg-gradient-to-r from-gray-600 to-gray-800 dark:from-gray-700 dark:to-gray-900 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              data-testid="button-contact-email"
+            >
+              <Mail className="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform" />
+              <span>이메일 보내기</span>
+            </Button>
+          </a>
         </div>
       </div>
     </section>
