@@ -17,7 +17,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "풀스택",
       status: "완료",
-      gradient: "from-blue-500 to-purple-600",
+      gradient: "from-gray-500 to-gray-700",
       highlights: ["결제 시스템", "실시간 재고", "관리자 패널"]
     },
     {
@@ -29,7 +29,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "웹앱",
       status: "진행중",
-      gradient: "from-green-500 to-teal-600",
+      gradient: "from-gray-400 to-gray-600",
       highlights: ["실시간 알림", "팀 협업", "파일 공유"]
     },
     {
@@ -41,7 +41,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "데이터",
       status: "완료",
-      gradient: "from-orange-500 to-red-600",
+      gradient: "from-gray-600 to-gray-800",
       highlights: ["실시간 차트", "데이터 시각화", "맞춤 리포트"]
     },
     {
@@ -53,7 +53,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "AI",
       status: "베타",
-      gradient: "from-purple-500 to-pink-600",
+      gradient: "from-gray-500 to-gray-700",
       highlights: ["AI 대화", "자연어 처리", "맥락 이해"]
     },
     {
@@ -65,7 +65,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "블록체인",
       status: "완료",
-      gradient: "from-indigo-500 to-blue-600",
+      gradient: "from-gray-600 to-gray-800",
       highlights: ["스마트 컨트랙트", "투명성", "보안"]
     },
     {
@@ -77,7 +77,7 @@ export default function PortfolioSection() {
       githubLink: "#",
       category: "미디어",
       status: "진행중",
-      gradient: "from-red-500 to-pink-600",
+      gradient: "from-gray-500 to-gray-700",
       highlights: ["WebRTC", "저지연", "실시간 채팅"]
     }
   ];
@@ -259,7 +259,7 @@ export default function PortfolioSection() {
           <div className="inline-flex flex-col items-center space-y-4">
             <p className="text-muted-foreground dark:text-gray-300 text-lg">더 많은 프로젝트와 경험이 궁금하신가요?</p>
             <Button 
-              className="group bg-gradient-to-r from-primary to-purple-600 dark:from-cyan-500 dark:to-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              className="group bg-gradient-to-r from-gray-600 to-gray-800 dark:from-gray-700 dark:to-gray-900 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105"
               data-testid="button-more-projects"
             >
               <span className="mr-2">GitHub에서 더 보기</span>
