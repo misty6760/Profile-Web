@@ -132,7 +132,6 @@ export default function HeroSection() {
                 </div>
                 <span className="text-sm text-gray-200 dark:text-gray-300">50+ 만족한 클라이언트</span>
               </div>
-              <div className="text-sm text-gray-200 dark:text-gray-300">⭐ 4.9/5.0 평점</div>
             </div>
           </div>
 

@@ -9,80 +9,20 @@ export default function PortfolioSection() {
 
   const projects = [
     {
-      title: "이커머스 플랫폼",
-      description: "React와 Node.js를 활용한 풀스택 쇼핑몰 플랫폼. 결제 시스템 통합 및 실시간 재고 관리 기능 구현.",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["React", "Node.js", "MongoDB", "Stripe", "AWS"],
+      title: "날씨 웹 페이지 개발",
+      description: "실시간 날씨 정보를 제공하는 반응형 웹 애플리케이션. 지역별 날씨 조회와 7일 예보 기능을 포함한 사용자 친화적인 인터페이스 구현.",
+      image: "https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      technologies: ["HTML", "CSS", "JavaScript", "OpenWeather API"],
       demoLink: "#",
-      githubLink: "#",
-      category: "풀스택",
+      githubLink: "https://github.com/misty6760?tab=repositories",
+      category: "웹",
       status: "완료",
       gradient: "from-gray-500 to-gray-700",
-      highlights: ["결제 시스템", "실시간 재고", "관리자 패널"]
-    },
-    {
-      title: "태스크 관리 앱",
-      description: "Vue.js 기반의 협업 도구. 실시간 알림, 파일 공유, 프로젝트 진행률 추적 기능 제공.",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["Vue.js", "Firebase", "Socket.io", "PWA"],
-      demoLink: "#",
-      githubLink: "#",
-      category: "웹앱",
-      status: "진행중",
-      gradient: "from-gray-400 to-gray-600",
-      highlights: ["실시간 알림", "팀 협업", "파일 공유"]
-    },
-    {
-      title: "데이터 분석 대시보드",
-      description: "기업용 데이터 시각화 플랫폼. 실시간 차트, 인터랙티브 그래프, 사용자 맞춤 리포트 생성.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["React", "D3.js", "Python", "FastAPI"],
-      demoLink: "#",
-      githubLink: "#",
-      category: "데이터",
-      status: "완료",
-      gradient: "from-gray-600 to-gray-800",
-      highlights: ["실시간 차트", "데이터 시각화", "맞춤 리포트"]
-    },
-    {
-      title: "AI 챗봇 플랫폼",
-      description: "OpenAI GPT를 활용한 지능형 고객 서비스 챗봇. 자연어 처리 및 맥락 이해 기능을 통한 스마트 응답.",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["Next.js", "OpenAI", "TypeScript", "Prisma"],
-      demoLink: "#",
-      githubLink: "#",
-      category: "AI",
-      status: "베타",
-      gradient: "from-gray-500 to-gray-700",
-      highlights: ["AI 대화", "자연어 처리", "맥락 이해"]
-    },
-    {
-      title: "블록체인 투표 시스템",
-      description: "투명하고 안전한 디지털 투표를 위한 블록체인 기반 플랫폼. 스마트 컨트랙트로 조작 방지 보장.",
-      image: "https://images.unsplash.com/photo-1639322537228-f710d846310a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["Solidity", "Web3.js", "React", "Ethereum"],
-      demoLink: "#",
-      githubLink: "#",
-      category: "블록체인",
-      status: "완료",
-      gradient: "from-gray-600 to-gray-800",
-      highlights: ["스마트 컨트랙트", "투명성", "보안"]
-    },
-    {
-      title: "실시간 스트리밍 서비스",
-      description: "WebRTC 기술을 활용한 라이브 스트리밍 플랫폼. 저지연 스트리밍과 실시간 채팅 기능 제공.",
-      image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["WebRTC", "Socket.io", "FFmpeg", "Redis"],
-      demoLink: "#",
-      githubLink: "#",
-      category: "미디어",
-      status: "진행중",
-      gradient: "from-gray-500 to-gray-700",
-      highlights: ["WebRTC", "저지연", "실시간 채팅"]
+      highlights: ["실시간 날씨", "반응형 디자인", "API 연동"]
     }
   ];
 
-  const categories = ["전체", "풀스택", "웹앱", "데이터", "AI", "블록체인", "미디어"];
+  const categories = ["전체", "웹"];
   const [selectedCategory, setSelectedCategory] = useState("전체");
 
   const filteredProjects = selectedCategory === "전체" 

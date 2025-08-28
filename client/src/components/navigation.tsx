@@ -67,6 +67,13 @@ export default function Navigation() {
             >
               포트폴리오
             </button>
+            <button 
+              onClick={() => scrollToSection('contact')} 
+              className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors"
+              data-testid="nav-contact"
+            >
+              연락
+            </button>
             
             {/* Theme toggle button */}
             <Button
@@ -133,6 +140,13 @@ export default function Navigation() {
                 data-testid="nav-mobile-portfolio"
               >
                 포트폴리오
+              </button>
+              <button 
+                onClick={() => scrollToSection('contact')} 
+                className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors text-left"
+                data-testid="nav-mobile-contact"
+              >
+                연락
               </button>
             </div>
           </div>
