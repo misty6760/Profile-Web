@@ -19,17 +19,17 @@ export default function SkillsSection() {
     <section id="skills" className="py-20 bg-gray-900 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 text-foreground fade-in" data-testid="text-skills-title">능력</h2>
-          <p className="text-xl text-muted-foreground fade-in" data-testid="text-skills-subtitle">제가 보유한 기술 스택과 전문 분야입니다</p>
+          <h2 className="text-4xl font-bold mb-4 text-white fade-in" data-testid="text-skills-title">능력</h2>
+          <p className="text-xl text-gray-300 fade-in" data-testid="text-skills-subtitle">제가 보유한 기술 스택과 전문 분야입니다</p>
         </div>
         
         <div className="grid md:grid-cols-2 gap-8">
           {skillCategories.map((category, index) => (
-            <Card key={index} className="bg-card p-6 rounded-xl border border-border card-hover fade-in">
+            <Card key={index} className="bg-gray-800 p-6 rounded-xl border border-gray-700 card-hover fade-in">
               <CardContent className="p-0">
                 <div className="text-center mb-6">
                   {category.icon}
-                  <h3 className="text-xl font-semibold text-foreground" data-testid={`text-skill-category-${index}`}>
+                  <h3 className="text-xl font-semibold text-white" data-testid={`text-skill-category-${index}`}>
                     {category.title}
                   </h3>
                 </div>

@@ -34,13 +34,13 @@ export default function PortfolioSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <div className="inline-flex items-center px-4 py-2 bg-primary/10 dark:bg-cyan-500/10 rounded-full mb-4">
-            <Code2 className="w-5 h-5 text-primary dark:text-cyan-400 mr-2" />
-            <span className="text-sm font-medium text-primary dark:text-cyan-400">Featured Work</span>
+            <Code2 className="w-5 h-5 text-cyan-400 mr-2" />
+            <span className="text-sm font-medium text-cyan-400">Featured Work</span>
           </div>
-          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-foreground dark:text-white fade-in" data-testid="text-portfolio-title">
+          <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-white fade-in" data-testid="text-portfolio-title">
             포트폴리오
           </h2>
-          <p className="text-xl text-muted-foreground dark:text-gray-300 fade-in max-w-3xl mx-auto" data-testid="text-portfolio-subtitle">
+          <p className="text-xl text-gray-300 fade-in max-w-3xl mx-auto" data-testid="text-portfolio-subtitle">
             혁신적인 기술과 창의적인 솔루션으로 만들어낸 프로젝트들을 소개합니다. 
             각 프로젝트는 실제 문제 해결과 사용자 경험 개선에 중점을 두었습니다.
           </p>
@@ -55,8 +55,8 @@ export default function PortfolioSection() {
               onClick={() => setSelectedCategory(category)}
               className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
                 selectedCategory === category
-                  ? 'bg-primary text-primary-foreground dark:bg-cyan-500 dark:text-white shadow-lg scale-105'
-                  : 'text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 hover:border-primary dark:hover:border-cyan-400'
+                  ? 'bg-cyan-500 text-white shadow-lg scale-105'
+                  : 'text-gray-300 hover:text-cyan-400 hover:border-cyan-400'
               }`}
               data-testid={`filter-${category}`}
             >
@@ -71,7 +71,7 @@ export default function PortfolioSection() {
             {filteredProjects.map((project, index) => (
               <Card 
                 key={index} 
-                className="group relative bg-card dark:bg-gray-800 rounded-2xl border border-border dark:border-gray-700 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer fade-in"
+                className="group relative bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer fade-in"
                 onMouseEnter={() => setHoveredProject(index)}
                 onMouseLeave={() => setHoveredProject(null)}
               >
@@ -130,13 +130,13 @@ export default function PortfolioSection() {
 
                 <CardContent className="p-6">
                   <div className="flex items-start justify-between mb-3">
-                    <h3 className="text-xl font-bold text-foreground dark:text-white group-hover:text-primary dark:group-hover:text-cyan-400 transition-colors" data-testid={`text-project-title-${index}`}>
+                    <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors" data-testid={`text-project-title-${index}`}>
                       {project.title}
                     </h3>
-                    <Zap className="w-5 h-5 text-primary dark:text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <Zap className="w-5 h-5 text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                   
-                  <p className="text-muted-foreground dark:text-gray-300 mb-4 leading-relaxed" data-testid={`text-project-description-${index}`}>
+                  <p className="text-gray-300 mb-4 leading-relaxed" data-testid={`text-project-description-${index}`}>
                     {project.description}
                   </p>
 
