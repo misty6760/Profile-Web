@@ -1,6 +1,19 @@
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 
 export default function HeroSection() {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -13,43 +26,151 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="hero" className="min-h-screen flex items-center gradient-bg">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <section id="hero" className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Animated background with floating particles */}
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-700 to-indigo-800">
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute inset-0" style={{
+            backgroundImage: `url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iMiIvPjwvZz48L2c+PC9zdmc+")`
+          }}></div>
+        </div>
+        
+        {/* Floating particles */}
+        {[...Array(15)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute w-2 h-2 bg-white/20 rounded-full animate-pulse"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${2 + Math.random() * 3}s`
+            }}
+          ></div>
+        ))}
+      </div>
+
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="text-white">
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6 fade-in" data-testid="text-hero-title">
-              안녕하세요,<br />
-              <span className="text-blue-200">강호준</span>입니다
-            </h1>
-            <p className="text-xl mb-8 text-blue-100 fade-in" data-testid="text-hero-description">
-              혁신적인 웹 개발자이자 창의적인 문제 해결사로서, 사용자 중심의 디지털 경험을 만들어갑니다.
-            </p>
-            <div className="flex space-x-4 fade-in">
+          <div className="text-white space-y-8">
+            {/* Interactive name with mouse follow effect */}
+            <div className="relative">
+              <h1 
+                className="text-5xl lg:text-7xl font-black mb-6 fade-in tracking-tight leading-none"
+                data-testid="text-hero-title"
+                onMouseEnter={() => setIsHovered(true)}
+                onMouseLeave={() => setIsHovered(false)}
+                style={{
+                  transform: isHovered ? `translate(${(mousePosition.x - window.innerWidth/2) * 0.01}px, ${(mousePosition.y - window.innerHeight/2) * 0.01}px)` : 'translate(0, 0)',
+                  transition: 'transform 0.3s ease-out'
+                }}
+              >
+                안녕하세요,<br />
+                <span className="relative inline-block">
+                  <span className="bg-gradient-to-r from-cyan-300 via-blue-200 to-purple-300 bg-clip-text text-transparent animate-pulse">
+                    강호준
+                  </span>
+                  <span className="absolute -inset-1 bg-gradient-to-r from-cyan-300/20 to-purple-300/20 blur-lg -z-10 opacity-75"></span>
+                </span>
+                입니다
+              </h1>
+            </div>
+
+            {/* Typing effect subtitle */}
+            <div className="space-y-4">
+              <div className="inline-flex items-center px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
+                <div className="flex items-center space-x-2">
+                  <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                  <span className="text-sm font-medium text-green-300">Available for hire</span>
+                </div>
+              </div>
+              
+              <p className="text-xl lg:text-2xl mb-8 text-blue-100 fade-in leading-relaxed" data-testid="text-hero-description">
+                혁신적인 웹 개발자이자 창의적인 문제 해결사로서,<br />
+                <span className="text-cyan-200 font-semibold">사용자 중심의 디지털 경험</span>을 만들어갑니다.
+              </p>
+            </div>
+
+            {/* Enhanced CTA buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 fade-in">
               <Button 
                 onClick={() => scrollToSection('contact')}
-                className="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
+                className="group relative px-8 py-4 bg-white text-purple-700 rounded-xl font-bold text-lg hover:bg-cyan-50 transition-all duration-300 transform hover:scale-105 hover:shadow-xl overflow-hidden"
                 data-testid="button-contact"
               >
-                연락하기
+                <span className="relative z-10 flex items-center space-x-2">
+                  <span>연락하기</span>
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity"></div>
               </Button>
+              
               <Button 
                 onClick={() => scrollToSection('portfolio')}
                 variant="outline"
-                className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-primary transition-colors"
+                className="group px-8 py-4 border-2 border-white/80 text-white rounded-xl font-bold text-lg hover:bg-white hover:text-purple-700 transition-all duration-300 transform hover:scale-105 backdrop-blur-sm bg-white/5"
                 data-testid="button-portfolio"
               >
-                포트폴리오 보기
+                <span className="flex items-center space-x-2">
+                  <span>포트폴리오 보기</span>
+                  <svg className="w-5 h-5 group-hover:rotate-12 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                  </svg>
+                </span>
               </Button>
             </div>
+
+            {/* Social proof indicators */}
+            <div className="flex items-center space-x-6 pt-4 fade-in">
+              <div className="flex items-center space-x-2">
+                <div className="flex -space-x-2">
+                  {[1,2,3].map((i) => (
+                    <div key={i} className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-purple-500 border-2 border-white/50"></div>
+                  ))}
+                </div>
+                <span className="text-sm text-blue-200">50+ 만족한 클라이언트</span>
+              </div>
+              <div className="text-sm text-blue-200">⭐ 4.9/5.0 평점</div>
+            </div>
           </div>
+
+          {/* Enhanced profile image section */}
           <div className="flex justify-center lg:justify-end">
-            <img 
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
-              alt="강호준 프로필 사진" 
-              className="w-80 h-80 rounded-full object-cover shadow-2xl border-8 border-white/20 fade-in"
-              data-testid="img-profile"
-            />
+            <div className="relative group">
+              {/* Glowing ring animation */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-full blur-lg opacity-75 group-hover:opacity-100 animate-pulse transition-opacity"></div>
+              
+              {/* Profile image with hover effects */}
+              <div className="relative">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&h=400" 
+                  alt="강호준 프로필 사진" 
+                  className="w-80 h-80 lg:w-96 lg:h-96 rounded-full object-cover shadow-2xl border-4 border-white/30 fade-in transform group-hover:scale-105 transition-all duration-500 relative z-10"
+                  data-testid="img-profile"
+                />
+                
+                {/* Floating skill badges around image */}
+                <div className="absolute -top-4 -right-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-medium text-white border border-white/30 animate-bounce" style={{animationDelay: '0.5s'}}>
+                  React
+                </div>
+                <div className="absolute -bottom-4 -left-4 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-medium text-white border border-white/30 animate-bounce" style={{animationDelay: '1s'}}>
+                  TypeScript
+                </div>
+                <div className="absolute top-1/2 -left-8 bg-white/20 backdrop-blur-sm rounded-full px-3 py-1 text-sm font-medium text-white border border-white/30 animate-bounce" style={{animationDelay: '1.5s'}}>
+                  Node.js
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
         </div>
       </div>
     </section>
