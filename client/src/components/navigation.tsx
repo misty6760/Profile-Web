@@ -40,25 +40,11 @@ export default function Navigation() {
               소개
             </button>
             <button 
-              onClick={() => scrollToSection('skills')} 
-              className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors"
-              data-testid="nav-skills"
-            >
-              스킬
-            </button>
-            <button 
               onClick={() => scrollToSection('portfolio')} 
               className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors"
               data-testid="nav-portfolio"
             >
               포트폴리오
-            </button>
-            <button 
-              onClick={() => scrollToSection('contact')} 
-              className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors"
-              data-testid="nav-contact"
-            >
-              연락처
             </button>
             
             {/* Theme toggle button */}
@@ -121,25 +107,11 @@ export default function Navigation() {
                 소개
               </button>
               <button 
-                onClick={() => scrollToSection('skills')} 
-                className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors text-left"
-                data-testid="nav-mobile-skills"
-              >
-                스킬
-              </button>
-              <button 
                 onClick={() => scrollToSection('portfolio')} 
                 className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors text-left"
                 data-testid="nav-mobile-portfolio"
               >
                 포트폴리오
-              </button>
-              <button 
-                onClick={() => scrollToSection('contact')} 
-                className="text-muted-foreground dark:text-gray-300 hover:text-primary dark:hover:text-cyan-400 transition-colors text-left"
-                data-testid="nav-mobile-contact"
-              >
-                연락처
               </button>
             </div>
           </div>
